@@ -53,6 +53,17 @@ def test_list_entries_sorted_newest_first():
         assert medications == ["B", "C", "A"]
 
 
+def test_add_entry_rejects_invalid_taken_at():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "meds.json")
+        try:
+            med_logger.add_entry(path, "Lisinopril", taken_at="not-a-timestamp")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("expected ValueError for invalid taken-at")
+
+
 def test_export_csv_writes_header_and_rows():
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "meds.json")

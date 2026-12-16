@@ -1,58 +1,77 @@
 # Medication Schedule Logger CLI
 
 A tiny, local-first Python CLI for logging medication doses and exporting
-adherence history to CSV. Built for beginners: no accounts, no API keys, no
-network access, all data stored in a local JSON file.
+your adherence history to CSV. Built for beginners: no accounts, no API keys,
+no network access, and all of your data stays in a local JSON file on your own
+computer.
 
 **Education only — never medical advice.** This tool helps you keep a personal
 log of when doses were taken. It does not remind you to take medication, does
 not track whether doses were correct, and is not a substitute for a doctor,
 nurse, or pharmacist. Always follow your care team's instructions.
 
+## Why this exists
+
+Many people track their medications on paper or from memory, which makes it
+easy to forget whether a dose was already taken and hard to share an accurate
+history with a care team. This CLI gives you a simple, private way to log each
+dose as you take it, then export the full list to CSV so you can open it in a
+spreadsheet or show it at an appointment.
+
 ## Usage
 
-Run with Python 3. Copy and paste these commands:
+Run with Python 3. Copy and paste these commands, one at a time:
 
 ```bash
-# Log a dose taken right now
-python med_logger.py add Lisinopril
+# 1. Log a dose taken right now
+python3 med_logger.py add Lisinopril
 
-# Log a dose with a scheduled time
-python med_logger.py add Insulin --scheduled-time 18:00
+# 2. Log a dose with a scheduled time (for example, 6 PM insulin)
+python3 med_logger.py add Insulin --scheduled-time 18:00
 
-# Log a dose taken at a specific time (ISO format)
-python med_logger.py add Statin --taken-at 2026-01-01T22:00:00+00:00 --scheduled-time 22:00
+# 3. Log a dose taken at a specific time (ISO format)
+python3 med_logger.py add Statin --taken-at 2026-01-01T22:00:00+00:00 --scheduled-time 22:00
 
-# List all logged doses, newest first
-python med_logger.py list
+# 4. See all logged doses, newest first
+python3 med_logger.py list
 
-# Export the log to CSV
-python med_logger.py export --output medication_log.csv
+# 5. Export the log to a CSV file
+python3 med_logger.py export --output medication_log.csv
 
-# Store data in a different file
-MED_LOGGER_DATA_FILE=my_meds.json python med_logger.py add Lisinopril
+# 6. Use a different data file (optional)
+MED_LOGGER_DATA_FILE=my_meds.json python3 med_logger.py add Lisinopril
 ```
 
 ## Commands
 
-| Command | Purpose |
-|---------|---------|
-| `add <medication>` | Log a dose |
-| `list` | Show logged doses, newest first |
-| `export` | Write doses to a CSV file |
+| Command | What it does |
+|---------|--------------|
+| `add <medication>` | Log a dose you just took |
+| `list` | Show every logged dose, newest first |
+| `export` | Write all doses to a CSV file |
+
+### `add` options
+
+- `<medication>` (required): the name of the medication, e.g. `Lisinopril`
+- `--scheduled-time`: when the dose was supposed to be taken, e.g. `08:00`
+- `--taken-at`: when the dose was actually taken, in ISO format
+  (e.g. `2026-01-01T22:00:00+00:00`). Defaults to right now.
 
 ## Data
 
-Entries are stored in `medications.json` (or `$MED_LOGGER_DATA_FILE`) in the
-current folder. Each entry records the medication name, when it was taken, the
-scheduled time (if given), and a unique id.
+All entries are stored in `medications.json` in your current folder (or in the
+file named by the `MED_LOGGER_DATA_FILE` environment variable). Each entry
+records a unique id, the medication name, when it was taken, the scheduled time
+(if you gave one), and when the entry was created. Nothing is sent anywhere;
+your data stays on your machine.
 
 ## Tests
 
-Tests cover entry creation, validation, sorting, and CSV export. Run offline:
+Tests cover entry creation, required-medication validation, timestamp
+validation, newest-first sorting, and CSV export. Run them offline:
 
 ```bash
-python -m pytest tests/
+python3 -m pytest tests/
 ```
 
 ## About

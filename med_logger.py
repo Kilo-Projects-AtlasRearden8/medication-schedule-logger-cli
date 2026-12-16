@@ -53,6 +53,11 @@ def add_entry(path, medication, taken_at=None, scheduled_time=None):
     medication = str(medication).strip()
     if taken_at is None:
         taken_at = now_iso()
+    else:
+        try:
+            datetime.fromisoformat(str(taken_at))
+        except ValueError:
+            raise ValueError(f"invalid taken-at timestamp: {taken_at!r}")
     entry = {
         "id": str(uuid.uuid4()),
         "medication": medication,
